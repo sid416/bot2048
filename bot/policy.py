@@ -37,7 +37,7 @@ def evaluate(board):
                 nr, nc = r + dr, c + dc
                 if nr < 4 and nc < 4 and board[nr][nc]:
                     if board[nr][nc] == v:
-                        score += v * 40
+                        score += v * 80
                     score -= abs(math.log2(v) - math.log2(board[nr][nc])) * 200
     return score + empties * 9000
 
