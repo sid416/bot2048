@@ -10,3 +10,4 @@
 - Iteration 7: corner bonus for max tile bottom-left. Score 8230.6 vs 8331.4, best tile 2048. REJECTED, reset.
 - Iteration 8: merge-potential bonus v*80 to v*120. Score 8220.1 vs 8331.4, best tile 2048. REJECTED, reset.
 - Iteration 9: expectimax-lite spawn-averaged evaluation. Score 9416.5 vs 8331.4, best tile 2048. KEPT.
+- Iteration 10: empty-cell weight 9000 to 12000. Score 8515.8 vs 9416.5, best tile 1024. REJECTED, reset.
