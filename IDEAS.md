@@ -2,13 +2,15 @@
 
 ## STRUCTURAL
 - [ ] Real depth-2 expectimax, made fast with a precomputed table of all 65,536 possible rows (slide result + score for each).
-- [ ] Skip unlikely spawns in deep search (only the 2-tile, or only cells next to big tiles) to save time.
-- [ ] Cache board evaluations (transposition table).
-- [ ] Search deeper when the board is nearly full, shallower when it's open.
+- [x] Skip unlikely spawns in deep search: DONE iter 12 (2-tile only).
+- [x] Cache board evaluations: DONE iter 12 (lru_cache on spawn-average).
+- [x] Search deeper when nearly full: DONE iter 12.
+- [ ] Depth-2 at all empties, or depth-3 late-game, if speed allows.
+- [ ] Include 4-tile spawns in depth-2 (currently pruned).
 - [x] Monotonicity feature: FAILED iter 11 (diff=-150) — snake weights already encode ordering.
 - [ ] Penalty when the max tile leaves the corner.
 
-- [ ] Depth-2 search only when empties <= 6 (late game), depth-1 otherwise.
+- [x] Depth-2 search only when empties <= 6: DONE iter 12 (diff=+16861).
 
 ## TUNING
 - [ ] Retune the empty-cell, merge and smoothness weights after each structural change.
