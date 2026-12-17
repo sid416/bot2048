@@ -15,7 +15,7 @@
 - [x] Depth-2 search only when empties <= 6: DONE iter 12 (diff=+16861).
 
 ## TUNING
-- [ ] Retune the empty-cell, merge and smoothness weights after each structural change.
+- [x] Retune weights after structural change: merge bonus FAILED iter 15 (diff=+725, under bar). Empty/smoothness retune still open.
 
 ## Rules
 - At most 2 TUNING iterations in a row, then a STRUCTURAL one.
