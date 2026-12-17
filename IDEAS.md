@@ -8,7 +8,7 @@
 - [x] Depth-2 at all empties: FAILED iter 13 (diff=-499).
 - [ ] Depth-3 late-game only (empties<=3), spawn-pruned.
 - [ ] Speed: row-table move generation inside policy to cut ms/move.
-- [ ] Include 4-tile spawns in depth-2 (currently pruned).
+- [x] Include 4-tile spawns in depth-2: FAILED iter 14 (diff=+2388, se=1594, under 2*se bar).
 - [x] Monotonicity feature: FAILED iter 11 (diff=-150) — snake weights already encode ordering.
 - [ ] Penalty when the max tile leaves the corner.
 
