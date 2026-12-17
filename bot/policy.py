@@ -16,16 +16,21 @@ WEIGHTS = [
 ]
 
 
+_LOG2 = {2**i: i for i in range(1, 18)}
+_FACTOR = [[2 ** WEIGHTS[r][c] for c in range(4)] for r in range(4)]
+
+
 def evaluate(board):
     score = 0.0
     empties = 0
     for r in range(4):
+        row, frow = board[r], _FACTOR[r]
         for c in range(4):
-            v = board[r][c]
+            v = row[c]
             if v == 0:
                 empties += 1
             else:
-                score += (math.log2(v) ** 2) * (2 ** WEIGHTS[r][c])
+                score += (_LOG2[v] ** 2) * frow[c]
     # Merge potential: equal neighbours are future merges waiting to happen.
     # Smoothness: big jumps between neighbours block merges.
     for r in range(4):
@@ -33,12 +38,16 @@ def evaluate(board):
             v = board[r][c]
             if not v:
                 continue
-            for dr, dc in ((0, 1), (1, 0)):
-                nr, nc = r + dr, c + dc
-                if nr < 4 and nc < 4 and board[nr][nc]:
-                    if board[nr][nc] == v:
-                        score += v * 80
-                    score -= abs(math.log2(v) - math.log2(board[nr][nc])) * 200
+            if c < 3 and board[r][c + 1]:
+                w = board[r][c + 1]
+                if w == v:
+                    score += v * 80
+                score -= abs(_LOG2[v] - _LOG2[w]) * 200
+            if r < 3 and board[r + 1][c]:
+                w = board[r + 1][c]
+                if w == v:
+                    score += v * 80
+                score -= abs(_LOG2[v] - _LOG2[w]) * 200
     return score + empties * 9000
 
 
@@ -55,11 +64,45 @@ def _spawn_average(board):
     return total / len(cells)
 
 
+from functools import lru_cache
+
+
+@lru_cache(maxsize=200000)
+def _spawn_average_cached(flat):
+    board = [list(flat[i * 4:(i + 1) * 4]) for i in range(4)]
+    return _spawn_average(board)
+
+
+def _depth2(board):
+    """Best next-move value, averaging over 2-tile spawns only (pruned)."""
+    from game.engine import legal_moves
+
+    cells = [(r, c) for r in range(4) for c in range(4) if board[r][c] == 0]
+    if not cells:
+        return evaluate(board)
+    total = 0.0
+    for r, c in cells:
+        board[r][c] = 2
+        moves = legal_moves(board)
+        if moves:
+            total += max(
+                _spawn_average_cached(tuple(v for row in nb for v in row)) + gained
+                for nb, gained, _ in (move(board, m) for m in moves)
+            )
+        else:
+            total += evaluate(board) - 10**7
+        board[r][c] = 0
+    return total / len(cells)
+
+
 def choose_move(board, legal):
     best, best_key = legal[0], None
     for direction in legal:
         new_board, gained, _ = move(board, direction)
-        key = _spawn_average(new_board) + gained
+        empties = sum(row.count(0) for row in new_board)
+        # Search deeper when the board is nearly full, shallower when open.
+        value = _depth2(new_board) if empties <= 6 else _spawn_average(new_board)
+        key = value + gained
         if best_key is None or key > best_key:
             best, best_key = direction, key
     return best
