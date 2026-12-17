@@ -11,3 +11,4 @@
 - Iteration 8: merge-potential bonus v*80 to v*120. Score 8220.1 vs 8331.4, best tile 2048. REJECTED, reset.
 - Iteration 9: expectimax-lite spawn-averaged evaluation. Score 9416.5 vs 8331.4, best tile 2048. KEPT.
 - Iteration 10: empty-cell weight 9000 to 12000. Score 8515.8 vs 9416.5, best tile 1024. REJECTED, reset.
+- Iteration 11 (STRUCTURAL, monotonicity feature): Weakness: bot loses ordered structure late-game. Hypothesis: I expect a monotonicity penalty (rows/cols only increase or only decrease) to improve the score because ordered boards keep merge paths open. Screen: 8064.7. Judge: best=9063 cand=8913 diff=-150 se=487 ms_per_move=1.4 -> REJECT. Lesson: snake weights already encode ordering; extra monotonicity term double-counts it and fights merges.

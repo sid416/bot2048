@@ -5,8 +5,10 @@
 - [ ] Skip unlikely spawns in deep search (only the 2-tile, or only cells next to big tiles) to save time.
 - [ ] Cache board evaluations (transposition table).
 - [ ] Search deeper when the board is nearly full, shallower when it's open.
-- [ ] Monotonicity feature: reward rows and columns that only increase or only decrease.
+- [x] Monotonicity feature: FAILED iter 11 (diff=-150) — snake weights already encode ordering.
 - [ ] Penalty when the max tile leaves the corner.
+
+- [ ] Depth-2 search only when empties <= 6 (late game), depth-1 otherwise.
 
 ## TUNING
 - [ ] Retune the empty-cell, merge and smoothness weights after each structural change.
