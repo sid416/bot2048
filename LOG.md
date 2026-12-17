@@ -6,3 +6,4 @@
 - Iteration 3: merge-potential + smoothness terms added to heuristic. Score 5916.0 vs 3028.9, best tile 2048. KEPT.
 - Iteration 4: empty-cell weight 5000 to 9000. Score 6061.4 vs 5916.0, best tile 2048. KEPT.
 - Iteration 5: merge-potential bonus v*40 to v*80. Score 8331.4 vs 6061.4, best tile 2048. KEPT.
+- Iteration 6: smoothness penalty 200 to 400. Score 6987.8 vs 8331.4, best tile 1024. REJECTED, reset.
