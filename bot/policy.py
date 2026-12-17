@@ -26,6 +26,19 @@ def evaluate(board):
                 empties += 1
             else:
                 score += (math.log2(v) ** 2) * (2 ** WEIGHTS[r][c])
+    # Merge potential: equal neighbours are future merges waiting to happen.
+    # Smoothness: big jumps between neighbours block merges.
+    for r in range(4):
+        for c in range(4):
+            v = board[r][c]
+            if not v:
+                continue
+            for dr, dc in ((0, 1), (1, 0)):
+                nr, nc = r + dr, c + dc
+                if nr < 4 and nc < 4 and board[nr][nc]:
+                    if board[nr][nc] == v:
+                        score += v * 40
+                    score -= abs(math.log2(v) - math.log2(board[nr][nc])) * 200
     return score + empties * 5000
 
 
