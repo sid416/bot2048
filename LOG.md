@@ -8,3 +8,4 @@
 - Iteration 5: merge-potential bonus v*40 to v*80. Score 8331.4 vs 6061.4, best tile 2048. KEPT.
 - Iteration 6: smoothness penalty 200 to 400. Score 6987.8 vs 8331.4, best tile 1024. REJECTED, reset.
 - Iteration 7: corner bonus for max tile bottom-left. Score 8230.6 vs 8331.4, best tile 2048. REJECTED, reset.
+- Iteration 8: merge-potential bonus v*80 to v*120. Score 8220.1 vs 8331.4, best tile 2048. REJECTED, reset.
