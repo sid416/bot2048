@@ -39,7 +39,7 @@ def evaluate(board):
                     if board[nr][nc] == v:
                         score += v * 40
                     score -= abs(math.log2(v) - math.log2(board[nr][nc])) * 200
-    return score + empties * 5000
+    return score + empties * 9000
 
 
 def choose_move(board, legal):
