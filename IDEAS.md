@@ -5,7 +5,9 @@
 - [x] Skip unlikely spawns in deep search: DONE iter 12 (2-tile only).
 - [x] Cache board evaluations: DONE iter 12 (lru_cache on spawn-average).
 - [x] Search deeper when nearly full: DONE iter 12.
-- [ ] Depth-2 at all empties, or depth-3 late-game, if speed allows.
+- [x] Depth-2 at all empties: FAILED iter 13 (diff=-499).
+- [ ] Depth-3 late-game only (empties<=3), spawn-pruned.
+- [ ] Speed: row-table move generation inside policy to cut ms/move.
 - [ ] Include 4-tile spawns in depth-2 (currently pruned).
 - [x] Monotonicity feature: FAILED iter 11 (diff=-150) — snake weights already encode ordering.
 - [ ] Penalty when the max tile leaves the corner.
