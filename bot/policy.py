@@ -42,11 +42,24 @@ def evaluate(board):
     return score + empties * 9000
 
 
+def _spawn_average(board):
+    cells = [(r, c) for r in range(4) for c in range(4) if board[r][c] == 0]
+    if not cells:
+        return evaluate(board)
+    total = 0.0
+    for r, c in cells:
+        for tile, prob in ((2, 0.9), (4, 0.1)):
+            board[r][c] = tile
+            total += prob * evaluate(board)
+            board[r][c] = 0
+    return total / len(cells)
+
+
 def choose_move(board, legal):
     best, best_key = legal[0], None
     for direction in legal:
         new_board, gained, _ = move(board, direction)
-        key = evaluate(new_board) + gained
+        key = _spawn_average(new_board) + gained
         if best_key is None or key > best_key:
             best, best_key = direction, key
     return best
