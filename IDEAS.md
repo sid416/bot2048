@@ -1,13 +1,14 @@
 # Ideas backlog
 
 ## STRUCTURAL
-- [ ] Real depth-2 expectimax, made fast with a precomputed table of all 65,536 possible rows (slide result + score for each).
+- [x] Real depth-2 expectimax + row tables: DONE iters 12+16.
 - [x] Skip unlikely spawns in deep search: DONE iter 12 (2-tile only).
 - [x] Cache board evaluations: DONE iter 12 (lru_cache on spawn-average).
 - [x] Search deeper when nearly full: DONE iter 12.
 - [x] Depth-2 at all empties: FAILED iter 13 (diff=-499).
 - [ ] Depth-3 late-game only (empties<=3), spawn-pruned.
-- [ ] Speed: row-table move generation inside policy to cut ms/move.
+- [x] Speed: row-table move generation: DONE iter 16 (1.66x, identical scores).
+- [ ] Speed: incremental evaluation under spawns (delta update instead of full evaluate).
 - [x] Include 4-tile spawns in depth-2: FAILED iter 14 (diff=+2388, se=1594, under 2*se bar).
 - [x] Monotonicity feature: FAILED iter 11 (diff=-150) — snake weights already encode ordering.
 - [ ] Penalty when the max tile leaves the corner.
