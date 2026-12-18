@@ -9,7 +9,7 @@
 - [ ] Depth-3 late-game only (empties<=3), spawn-pruned.
 - [x] Speed: row-table move generation: DONE iter 16 (1.66x, identical scores).
 - [ ] Speed: incremental evaluation under spawns (delta update instead of full evaluate).
-- [x] Include 4-tile spawns in depth-2: FAILED iter 14 (diff=+2388, se=1594, under 2*se bar).
+- [x] Include 4-tile spawns in depth-2: FAILED iter 14 (200 games, under bar), DONE iter 17 (400 games, diff=+3596 se=1009).
 - [x] Monotonicity feature: FAILED iter 11 (diff=-150) — snake weights already encode ordering.
 - [ ] Penalty when the max tile leaves the corner.
 

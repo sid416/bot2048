@@ -155,12 +155,13 @@ def _depth2(b):
         return evaluate(b)
     total = 0.0
     for r, c in cells:
-        nb0 = _with_tile(b, r, c, 1)
-        results = [(nb, g) for nb, g in (_move(nb0, m) for m in _MOVES) if nb != nb0]
-        if results:
-            total += max(_spawn_average_cached(nb) + gained for nb, gained in results)
-        else:
-            total += evaluate(nb0) - 10**7
+        for exp, prob in ((1, 0.9), (2, 0.1)):
+            nb0 = _with_tile(b, r, c, exp)
+            results = [(nb, g) for nb, g in (_move(nb0, m) for m in _MOVES) if nb != nb0]
+            if results:
+                total += prob * max(_spawn_average_cached(nb) + gained for nb, gained in results)
+            else:
+                total += prob * (evaluate(nb0) - 10**7)
     return total / len(cells)
 
 
