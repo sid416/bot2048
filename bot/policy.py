@@ -148,6 +148,7 @@ def _spawn_average_cached(b):
     return _spawn_average(b)
 
 
+@lru_cache(maxsize=200000)
 def _depth2(b):
     """Best next-move value, averaging over 2-tile spawns only (pruned)."""
     cells = _empty_cells(b)
@@ -165,6 +166,27 @@ def _depth2(b):
     return total / len(cells)
 
 
+def _depth3(b):
+    """One more ply, only when nearly full: weighted spawns, best reply via depth-2."""
+    cells = _empty_cells(b)
+    if not cells:
+        return evaluate(b)
+    total = 0.0
+    for r, c in cells:
+        for exp, prob in ((1, 1.0),):
+            nb0 = _with_tile(b, r, c, exp)
+            results = [(nb, g) for nb, g in (_move(nb0, m) for m in _MOVES) if nb != nb0]
+            if results:
+                total += prob * max(
+                    (_depth2(nb) if sum(_cells(row).count(0) for row in nb) <= 6
+                     else _spawn_average_cached(nb)) + gained
+                    for nb, gained in results
+                )
+            else:
+                total += prob * (evaluate(nb0) - 10**7)
+    return total / len(cells)
+
+
 def choose_move(board, legal):
     b = tuple(
         _pack(*[_LOG2[v] if v else 0 for v in row]) for row in board
@@ -173,7 +195,7 @@ def choose_move(board, legal):
     for direction in legal:
         new_board, gained = _move(b, direction)
         empties = sum(_cells(row).count(0) for row in new_board)
-        value = _depth2(new_board) if empties <= 6 else _spawn_average_cached(new_board)
+        value = _depth3(new_board) if empties <= 3 else _depth2(new_board) if empties <= 6 else _spawn_average_cached(new_board)
         key = value + gained
         if best_key is None or key > best_key:
             best, best_key = direction, key

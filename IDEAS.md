@@ -6,7 +6,9 @@
 - [x] Cache board evaluations: DONE iter 12 (lru_cache on spawn-average).
 - [x] Search deeper when nearly full: DONE iter 12.
 - [x] Depth-2 at all empties: FAILED iter 13 (diff=-499).
-- [ ] Depth-3 late-game only (empties<=3), spawn-pruned.
+- [x] Depth-3 late-game only (empties<=3), spawn-pruned: DONE iter 18 (diff=+4896 se=1125).
+- [ ] Depth-3 at empties<=4, or depth-4 at empties<=2.
+- [ ] Weighted 4-tile spawns at depth-3 ply (needs more speed first).
 - [x] Speed: row-table move generation: DONE iter 16 (1.66x, identical scores).
 - [ ] Speed: incremental evaluation under spawns (delta update instead of full evaluate).
 - [x] Include 4-tile spawns in depth-2: FAILED iter 14 (200 games, under bar), DONE iter 17 (400 games, diff=+3596 se=1009).
