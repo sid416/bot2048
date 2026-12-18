@@ -21,3 +21,9 @@
 - At most 2 TUNING iterations in a row, then a STRUCTURAL one.
 - Never retry a FAILED idea unless what's different is written down.
 - Mark each idea DONE or FAILED with the reason after its iteration.
+
+## Process fixes (Dec 17)
+- Commit immediately after each judge verdict, with the real local timestamp in the commit message body. Note: remote GitHub timestamps are push-batch times because history is recreated through the connector; local git log is the live record.
+- Save every rejected attempt before resetting: `git diff > attempts/iterN.patch`, and commit the patch with the reflect commit. Rejected-but-promising code must be recoverable.
+- Pure speedups are exempt from the judge (identical behavior means diff=0 by design): keep only if decisions/scores are identical on the screen set and timing improves measurably. Log both timings.
+- Judge set expanded to 400 fresh holdout games for iterations 17+ to lower noise; seeds stay outside the repo and are never read by the loop.
